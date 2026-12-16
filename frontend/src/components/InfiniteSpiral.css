@@ -1,0 +1,63 @@
+
+.infinite-spiral {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  perspective: 1000px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.infinite-spiral__stage {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.infinite-spiral__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+.infinite-spiral__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Smooth image appearance */
+.infinite-spiral__item img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.infinite-spiral__item:hover img {
+  transform: scale(1.08);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .infinite-spiral__item {
+    max-width: 95px;
+    max-height: 95px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .infinite-spiral__item,
+  .infinite-spiral__image {
+    transition: none !important;
+  }
+}
