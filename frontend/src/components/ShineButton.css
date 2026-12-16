@@ -1,0 +1,152 @@
+
+.shine-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+
+  border: 1px solid color-mix(in srgb, var(--line-color), transparent 45%);
+  border-radius: var(--radius);
+  background: var(--base-color);
+  color: var(--text-color);
+
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    0 5px 18px rgba(50, 41, 47, 0.16),
+    0 0 calc(12px * var(--glow)) rgba(166, 107, 134, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.shine-button-sm {
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+.shine-button-md {
+  padding: 13px 25px;
+  font-size: 15px;
+}
+
+.shine-button-lg {
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+/* Mouse-following light */
+
+.shine-button-light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle var(--proximity) at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, var(--tint-opacity)),
+    transparent 70%
+  );
+
+  opacity: var(--shine-opacity);
+  transition: opacity 0.25s ease;
+}
+
+/* Moving premium border */
+
+.shine-button-border {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 10%,
+    #ffffff 35%,
+    #D9B875 50%,
+    #A66B86 65%,
+    transparent 90%
+  );
+
+  background-size: 250% 250%;
+  opacity: 0.45;
+  animation: shine-border 4s linear infinite;
+}
+
+.shine-button-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hover */
+
+.shine-button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.025);
+  border-color: var(--line-color);
+
+  box-shadow:
+    0 10px 28px rgba(50, 41, 47, 0.2),
+    0 0 calc(25px * var(--glow)) rgba(166, 107, 134, 0.4),
+    0 0 calc(18px * var(--glow)) rgba(217, 184, 117, 0.25);
+}
+
+.shine-button:hover .shine-button-border {
+  opacity: 1;
+  animation-duration: 1.5s;
+}
+
+/* Click */
+
+.shine-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Keyboard focus */
+
+.shine-button:focus-visible {
+  outline: 3px solid #D9B875;
+  outline-offset: 4px;
+}
+
+/* Disabled */
+
+.shine-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  animation: none;
+}
+
+@keyframes shine-border {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 250% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-button,
+  .shine-button-border {
+    animation: none;
+    transition: none;
+  }
+}
