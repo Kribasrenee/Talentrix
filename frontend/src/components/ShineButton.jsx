@@ -1,9 +1,12 @@
 
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './ShineButton.css';
 
 export default function ShineButton({
   children,
+  to,
+  href,
   size = 'md',
   radius = 16,
   tint = '#ffffff',
@@ -28,11 +31,16 @@ export default function ShineButton({
 
     const rect = buttonRef.current.getBoundingClientRect();
 
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    buttonRef.current.style.setProperty(
+      '--mouse-x',
+      `${event.clientX - rect.left}px`
+    );
 
-    buttonRef.current.style.setProperty('--mouse-x', `${x}px`);
-    buttonRef.current.style.setProperty('--mouse-y', `${y}px`);
+    buttonRef.current.style.setProperty(
+      '--mouse-y',
+      `${event.clientY - rect.top}px`
+    );
+
     buttonRef.current.style.setProperty('--shine-opacity', intensity);
   };
 
@@ -45,34 +53,58 @@ export default function ShineButton({
     );
   };
 
-  return (
-    <button
-      ref={buttonRef}
-      type={type}
-      disabled={disabled}
-      onClick={onClick}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={`shine-button shine-button-${size} ${className}`}
-      style={{
-        '--radius': `${radius}px`,
-        '--tint': tint,
-        '--tint-opacity': tintOpacity,
-        '--text-color': textColor,
-        '--line-color': lineColor,
-        '--base-color': baseColor,
-        '--glow': glow,
-        '--proximity': `${proximity}px`,
-        '--mouse-x': '50%',
-        '--mouse-y': '50%',
-        '--shine-opacity': idleIntensity
-      }}
-    >
+  const buttonContent = (
+    <>
       <span className="shine-button-light" />
       <span className="shine-button-border" />
-      <span className="shine-button-content">
-        {children}
-      </span>
+      <span className="shine-button-content">{children}</span>
+    </>
+  );
+
+  const commonProps = {
+    ref: buttonRef,
+    onClick,
+    onPointerMove: handlePointerMove,
+    onPointerLeave: handlePointerLeave,
+    className: `shine-button shine-button-${size} ${className}`,
+    style: {
+      '--radius': `${radius}px`,
+      '--tint': tint,
+      '--tint-opacity': tintOpacity,
+      '--text-color': textColor,
+      '--line-color': lineColor,
+      '--base-color': baseColor,
+      '--glow': glow,
+      '--proximity': `${proximity}px`,
+      '--mouse-x': '50%',
+      '--mouse-y': '50%',
+      '--shine-opacity': idleIntensity
+    }
+  };
+
+  if (to) {
+    return (
+      <Link to={to} {...commonProps}>
+        {buttonContent}
+      </Link>
+    );
+  }
+
+  if (href) {
+    return (
+      <a href={href} {...commonProps}>
+        {buttonContent}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      {...commonProps}
+      type={type}
+      disabled={disabled}
+    >
+      {buttonContent}
     </button>
   );
 }
