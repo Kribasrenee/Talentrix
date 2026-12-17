@@ -19,10 +19,19 @@ export default function GhostFibers({
     const canvas = canvasRef.current;
     const container = containerRef.current;
     const ctx = canvas.getContext('2d');
+    const colorVariable = /^var\((--[\w-]+)\)$/.exec(glowColor);
+    const resolvedGlowColor = colorVariable
+      ? getComputedStyle(container).getPropertyValue(colorVariable[1]).trim()
+      : glowColor;
+
+    if (!resolvedGlowColor) {
+      throw new Error(`Unable to resolve GhostFibers glow color: ${glowColor}`);
+    }
 
     let width = 0;
     let height = 0;
-    let frame;
+    let frame = null;
+    let isVisible = false;
     let time = 0;
 
     const mouse = { x: -1000, y: -1000 };
@@ -111,12 +120,12 @@ export default function GhostFibers({
             y + 35
           );
 
-          ctx.strokeStyle = glowColor;
+          ctx.strokeStyle = resolvedGlowColor;
           ctx.globalAlpha = Math.min(opacity, 0.9);
           ctx.lineWidth = fiberStyle === 'lines' ? 1.8 : 1;
 
           ctx.shadowBlur = 12;
-          ctx.shadowColor = glowColor;
+          ctx.shadowColor = resolvedGlowColor;
 
           ctx.stroke();
 
@@ -142,14 +151,30 @@ export default function GhostFibers({
         ctx.fillRect(0, 0, width, height);
       }
 
-      frame = requestAnimationFrame(draw);
+      if (isVisible) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        frame = null;
+      }
     };
 
-    draw();
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+
+      if (isVisible && frame === null) {
+        frame = requestAnimationFrame(draw);
+      } else if (!isVisible && frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+    });
+
+    visibilityObserver.observe(container);
 
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame !== null) cancelAnimationFrame(frame);
       observer.disconnect();
+      visibilityObserver.disconnect();
 
       container.removeEventListener('mousemove', onMouseMove);
       container.removeEventListener('mouseleave', onMouseLeave);

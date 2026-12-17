@@ -372,7 +372,8 @@ const InfiniteSpiral = ({
                 className="infinite-spiral__image"
                 src={item.src}
                 alt={item.alt}
-                loading={index < 6 ? 'eager' : 'lazy'}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 style={{
                   width: cardWidth,

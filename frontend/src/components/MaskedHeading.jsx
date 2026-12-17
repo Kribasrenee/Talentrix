@@ -6,15 +6,19 @@ function MaskedHeading({
   text = 'Discover Talent.\nBuild Your Future.',
   src = '/reel.mp4',
   poster = '/reel-poster.jpg',
+  maskFontSize = 125,
+  align = 'left',
   fillScale = 1.3,
   parallax = 34,
   trigger = 'view',
   spotlight = true,
   spotlightRadius = 180,
-  outline = true
+  playVideo = false
 }) {
   const containerRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const videoRef = useRef(null);
+  const [visible, setVisible] = useState(trigger !== 'view');
+  const [inView, setInView] = useState(trigger !== 'view');
   const [pointer, setPointer] = useState({ x: 50, y: 50 });
 
   const lines = text.split('\n');
@@ -26,10 +30,12 @@ function MaskedHeading({
          viewBox="0 0 1200 280">
       <g fill="white"
          font-family="Arial, sans-serif"
-         font-size="125"
+         font-size="${maskFontSize}"
          font-weight="bold">
         ${lines.map((line, index) => `
-          <text x="5" y="${95 + index * 115}">
+           <text x="${align === 'center' ? 600 : 5}"
+                 text-anchor="${align === 'center' ? 'middle' : 'start'}"
+                 y="${95 + index * 115}">
             ${line.replace(/&/g, '&amp;').replace(/</g, '&lt;')}
           </text>
         `).join('')}
@@ -43,22 +49,35 @@ function MaskedHeading({
     const element = containerRef.current;
     if (!element) return;
 
-    if (trigger !== 'view') {
-      setVisible(true);
-      return;
-    }
+    if (trigger !== 'view') return;
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setVisible(true);
-        observer.disconnect();
       }
+      setInView(entry.isIntersecting);
     }, { threshold: 0.1 });
 
     observer.observe(element);
 
     return () => observer.disconnect();
   }, [trigger]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!playVideo || !visible || !video) return;
+
+    if (!inView) {
+      video.pause();
+      return;
+    }
+
+    video.play().catch((error) => {
+      if (error.name !== 'AbortError') {
+        console.error('Could not play video:', src, error);
+      }
+    });
+  }, [inView, playVideo, src, visible]);
 
   const handlePointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -82,22 +101,37 @@ function MaskedHeading({
       }}
     >
       <div className="masked-heading-video">
-        <video
-          src={src}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onError={() => console.error('Could not load video:', src)}
-          style={{
-            transform: `scale(${fillScale}) translate(
-              ${(50 - pointer.x) * parallax / 100}px,
-              ${(50 - pointer.y) * parallax / 100}px
-            )`
-          }}
-        />
+        {playVideo ? (
+          <video
+            ref={videoRef}
+            src={visible ? src : undefined}
+            poster={poster}
+            muted
+            loop
+            playsInline
+            preload={visible ? 'auto' : 'none'}
+            onError={() => console.error('Could not load video:', src)}
+            style={{
+              transform: `scale(${fillScale}) translate(
+                ${(50 - pointer.x) * parallax / 100}px,
+                ${(50 - pointer.y) * parallax / 100}px
+              )`
+            }}
+          />
+        ) : (
+          <img
+            src={poster}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{
+              transform: `scale(${fillScale}) translate(
+                ${(50 - pointer.x) * parallax / 100}px,
+                ${(50 - pointer.y) * parallax / 100}px
+              )`
+            }}
+          />
+        )}
       </div>
 
       

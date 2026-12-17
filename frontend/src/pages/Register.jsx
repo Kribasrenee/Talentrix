@@ -1,11 +1,12 @@
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useAnimationControls } from 'framer-motion';
 import {
-  ArrowRight, Check, Eye, EyeOff, Lock, Mail, User, UserPlus
+  ArrowRight, Check, CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail, User
 } from 'lucide-react';
-import { checkTransition, errorTransition, formItem, heroItem } from '../animations';
-import '../styles/Register.css';
+import { checkTransition, errorTransition, formItem } from '../animations';
+import AuthLayout from '../components/AuthLayout';
+import { Link } from 'react-router-dom';
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
@@ -14,10 +15,19 @@ function Register() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [apiError, setApiError] = useState('');
+  const [toast, setToast] = useState(null);
 
   const confirmAnimation = useAnimationControls();
   const termsAnimation = useAnimationControls();
+  const submitLock = useRef(false);
+  const toastId = useRef(0);
+  const redirectTimer = useRef(null);
+
+  useEffect(() => () => {
+    if (redirectTimer.current !== null) {
+      window.clearTimeout(redirectTimer.current);
+    }
+  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -34,13 +44,26 @@ function Register() {
     { label: 'One uppercase letter', met: /[A-Z]/.test(formData.password) },
     { label: 'One special symbol', met: /[^A-Za-z0-9]/.test(formData.password) }
   ];
+  const passwordStrength = passwordRules.filter((rule) => rule.met).length;
+  const passwordStrengthLabel = ['Weak', 'Weak', 'Good', 'Strong'][passwordStrength];
+
+  const notify = (type, title, message) => {
+    toastId.current += 1;
+    setToast({ id: toastId.current, type, title, message });
+  };
+
+  const dismissToast = (id) => {
+    setToast((current) => (current?.id === id ? null : current));
+  };
 
   const handleChange = (e) => {
+    if (submitLock.current) return;
+
     const { name, value, type, checked } = e.target;
     const nextValue = type === 'checkbox' ? checked : value;
 
     setIsSuccess(false);
-    setApiError('');
+    setToast(null);
 
     setFormData((current) => ({
       ...current,
@@ -61,8 +84,10 @@ function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    setApiError('');
+    if (submitLock.current) return;
+
     setIsSuccess(false);
+    setToast(null);
 
     const nextErrors = {
       passwordMismatch: formData.password !== formData.confirmPassword,
@@ -87,7 +112,9 @@ function Register() {
 
     if (nextErrors.passwordMismatch || nextErrors.terms) return;
 
+    submitLock.current = true;
     setLoading(true);
+    let accountCreated = false;
 
     try {
       const response = await fetch(
@@ -112,25 +139,36 @@ function Register() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.detail || 'Registration failed. Please try again.'
-        );
+        const detail = typeof data.detail === 'string'
+          ? data.detail
+          : Array.isArray(data.detail)
+            ? data.detail
+              .filter((item) => item && typeof item.msg === 'string')
+              .map((item) => item.msg)
+              .join(' ')
+            : '';
+        throw new Error(detail || 'Registration failed. Please try again.');
       }
 
       setIsSuccess(true);
-
-      alert('Account created successfully! Please sign in.');
-
-      window.location.href = '/';
+      notify('success', 'Account created!', 'Your account is ready. Taking you to the sign in page…');
+      accountCreated = true;
+      redirectTimer.current = window.setTimeout(() => {
+        window.location.href = '/';
+      }, 1500);
 
     } catch (error) {
-      setApiError(
+      notify(
+        'error',
+        'Sign up failed',
         error.message === 'Failed to fetch'
           ? 'Cannot connect to the server. Please check whether the backend is running.'
           : error.message
       );
+      submitLock.current = false;
     } finally {
       setLoading(false);
+      if (!accountCreated) submitLock.current = false;
     }
   };
 
@@ -151,62 +189,14 @@ function Register() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="register-container">
-      <div className="register-left">
-        <motion.h1 variants={heroItem} custom={0} initial="hidden" animate="visible">
-          TALENTRIX
-        </motion.h1>
-
-        <h2>
-          <motion.span variants={heroItem} custom={1} initial="hidden" animate="visible">
-            Your Next
-          </motion.span>
-          <motion.span variants={heroItem} custom={2} initial="hidden" animate="visible">
-            Opportunity
-          </motion.span>
-          <motion.span variants={heroItem} custom={3} initial="hidden" animate="visible">
-            Starts Here.
-          </motion.span>
-        </h2>
-
-        <motion.p variants={heroItem} custom={4} initial="hidden" animate="visible">
-          Join a smarter recruitment ecosystem.
-          Discover opportunities, connect with
-          professionals and grow your career.
-        </motion.p>
-
-        <div className="register-decoration" aria-hidden="true">
-          <div className="register-circle circle-one"></div>
-          <div className="register-circle circle-two"></div>
-          <div className="register-circle circle-three"></div>
-        </div>
-
-        <motion.span
-          className="register-footer"
-          variants={heroItem}
-          custom={5}
-          initial="hidden"
-          animate="visible"
-        >
-          Intelligent Recruitment Platform
-        </motion.span>
-      </div>
-
-      <motion.div
-        className="register-right"
-        initial={{ opacity: 0, x: 34 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <AuthLayout
+        page="register"
+        heading={<>Your Next<br />Opportunity Starts Here.</>}
+        description="Join a smarter recruitment ecosystem. Discover opportunities, connect with professionals and grow your career."
+        toast={toast}
+        onToastDismiss={dismissToast}
       >
         <div className="register-card">
-          <motion.div
-            className="register-heading-icon"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.4 }}
-          >
-            <UserPlus size={25} />
-          </motion.div>
 
           <motion.h2
             initial={{ opacity: 0, y: 8 }}
@@ -233,12 +223,6 @@ function Register() {
               visible: { transition: { delayChildren: 0.3, staggerChildren: 0.08 } }
             }}
           >
-            {apiError && (
-              <p className="register-error" role="alert">
-                {apiError}
-              </p>
-            )}
-
             <motion.div className="register-field" variants={formItem}>
               <label htmlFor="name">Full Name</label>
               <div className="register-input">
@@ -344,6 +328,28 @@ function Register() {
                 </motion.button>
               </div>
 
+              {formData.password && (
+                <div className={`auth-strength auth-strength--${passwordStrength === 3 ? 'strong' : passwordStrength === 2 ? 'medium' : 'weak'}`}>
+                  <div className="auth-strength-heading">
+                    <span>Password strength</span>
+                    <strong>{passwordStrengthLabel}</strong>
+                  </div>
+                  <div
+                    className="auth-strength-track"
+                    role="progressbar"
+                    aria-label="Password strength"
+                    aria-valuemin={0}
+                    aria-valuemax={3}
+                    aria-valuenow={passwordStrength}
+                  >
+                    <div
+                      className="auth-strength-fill"
+                      style={{ width: `${(passwordStrength / 3) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
               <AnimatePresence initial={false}>
                 {passwordFocused && (
                   <motion.ul
@@ -404,13 +410,14 @@ function Register() {
                     exit="exit"
                     role="alert"
                   >
+                    <CircleAlert size={14} aria-hidden="true" />
                     Passwords do not match.
                   </motion.p>
                 )}
               </AnimatePresence>
             </motion.div>
 
-            <motion.div className="register-terms-field" variants={formItem} animate={termsAnimation}>
+            <motion.div className={`register-terms-field${errors.terms ? ' is-invalid' : ''}`} variants={formItem} animate={termsAnimation}>
               <label className="register-terms">
                 <input
                   type="checkbox"
@@ -441,6 +448,7 @@ function Register() {
                     exit="exit"
                     role="alert"
                   >
+                    <CircleAlert size={14} aria-hidden="true" />
                     Please accept the Terms and Conditions.
                   </motion.p>
                 )}
@@ -450,13 +458,16 @@ function Register() {
             <motion.button
               className={`register-button${isSuccess ? ' is-success' : ''}`}
               type="submit"
-              disabled={loading}
+              disabled={loading || isSuccess}
               variants={formItem}
               whileHover={!isSuccess && !loading ? { y: -2 } : undefined}
               whileTap={!isSuccess && !loading ? { scale: 0.97 } : undefined}
             >
               {loading ? (
-                'Creating Account...'
+                <>
+                  <LoaderCircle className="auth-spinner" size={18} aria-hidden="true" />
+                  Creating Account…
+                </>
               ) : isSuccess ? (
                 <>
                   Account Created
@@ -479,11 +490,10 @@ function Register() {
 
           <p className="register-login">
             Already have an account?
-            <a href="/"> Sign In</a>
+            <Link to="/login"> Sign In</Link>
           </p>
         </div>
-      </motion.div>
-    </div>
+      </AuthLayout>
     </MotionConfig>
   );
 }

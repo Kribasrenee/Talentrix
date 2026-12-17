@@ -1,8 +1,6 @@
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
-import '../styles/Login.css';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail } from 'lucide-react';
+import AuthLayout from '../components/AuthLayout';
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,12 +8,37 @@ function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState(null);
+  const submitLock = useRef(false);
+  const toastId = useRef(0);
+  const redirectTimer = useRef(null);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  useEffect(() => () => {
+    if (redirectTimer.current !== null) {
+      window.clearTimeout(redirectTimer.current);
+    }
+  }, []);
 
+  const notify = (type, title, message) => {
+    toastId.current += 1;
+    setToast({ id: toastId.current, type, title, message });
+  };
+
+  const dismissToast = (id) => {
+    setToast((current) => (current?.id === id ? null : current));
+  };
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    if (submitLock.current) return;
+
+    submitLock.current = true;
     setError('');
+    setToast(null);
     setLoading(true);
+
+    let credentialFailure = false;
+    let redirectScheduled = false;
 
     try {
       const response = await fetch('http://127.0.0.1:8000/auth/login', {
@@ -25,184 +48,144 @@ function Login() {
         },
         body: JSON.stringify({
           email: email.trim().toLowerCase(),
-          password: password,
+          password,
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || 'Login failed. Please try again.');
+        credentialFailure = [400, 401, 403, 422].includes(response.status);
+        const reason = credentialFailure
+          ? 'Incorrect email or password'
+          : typeof data.detail === 'string'
+            ? data.detail
+            : 'Unable to sign in. Please try again.';
+        throw new Error(reason);
       }
 
-      // Store JWT token and user details
+      const redirectByRole = {
+        hr: '/hr-dashboard',
+        candidate: '/candidate-dashboard',
+        interviewer: '/interviewer-dashboard',
+      };
+      const destination = redirectByRole[data.user.role];
+
       localStorage.setItem('access_token', data.access_token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      // Temporary success message
-      alert(`Welcome back, ${data.user.full_name}!`);
-
-      // Role-based redirection will be connected to your App.jsx routes.
-      const role = data.user.role;
-
-      if (role === 'hr') {
-        window.location.href = '/hr-dashboard';
-      } else if (role === 'candidate') {
-        window.location.href = '/candidate-dashboard';
-      } else if (role === 'interviewer') {
-        window.location.href = '/interviewer-dashboard';
-      } else {
-        setError('Unknown user role.');
+      if (!destination) {
+        throw new Error('Unknown user role.');
       }
 
-    } catch (err) {
-      setError(
-        err.message === 'Failed to fetch'
-          ? 'Cannot connect to the server. Please check whether the backend is running.'
-          : err.message
-      );
+      notify('success', 'Welcome back!', 'You’re signed in. Taking you to your dashboard…');
+      redirectScheduled = true;
+      redirectTimer.current = window.setTimeout(() => {
+        window.location.href = destination;
+      }, 1500);
+    } catch (loginError) {
+      const message = loginError.message === 'Failed to fetch'
+        ? 'Cannot connect to the server. Please check whether the backend is running.'
+        : loginError.message;
+
+      setError(credentialFailure ? 'Incorrect email or password' : '');
+      notify('error', 'Sign in failed', message);
+      submitLock.current = false;
     } finally {
-      setLoading(false);
+      if (!redirectScheduled) {
+        setLoading(false);
+      }
     }
   };
 
   return (
-    <div className="login-container">
+    <AuthLayout
+      page="login"
+      heading={<>Connecting Talent<br />with Opportunity.</>}
+      description="A smarter recruitment experience that connects the right people with the right opportunities."
+      toast={toast}
+      onToastDismiss={dismissToast}
+    >
+      <div className="login-card">
+        <h2>Welcome Back!</h2>
+        <p className="login-subtitle">Sign in to continue to your account.</p>
 
-      {/* Left Branding Section */}
-      <motion.div
-        className="login-left"
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <h1>TALENTRIX</h1>
+        <form onSubmit={handleLogin}>
+          <label htmlFor="email">Email Address</label>
+          <div className="input-box">
+            <Mail size={19} aria-hidden="true" />
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </div>
 
-        <h2>
-          Connecting Talent<br />
-          with Opportunity.
-        </h2>
-
-        <p>
-          A smarter recruitment experience that connects
-          the right people with the right opportunities.
-        </p>
-
-        <div className="login-decoration">
-          <div className="circle circle-one"></div>
-          <div className="circle circle-two"></div>
-          <div className="circle circle-three"></div>
-        </div>
-
-        <span className="left-footer">
-          Intelligent Recruitment Platform
-        </span>
-      </motion.div>
-
-      {/* Right Login Section */}
-      <motion.div
-        className="login-right"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <div className="login-card">
-
-          <h2>Welcome Back!</h2>
-
-          <p className="login-subtitle">
-            Sign in to continue to your account.
-          </p>
-
-          <form onSubmit={handleLogin}>
-
-            {/* Email */}
-            <label htmlFor="email">Email Address</label>
-
-            <div className="input-box">
-              <Mail size={19} />
-
-              <input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            {/* Password */}
-            <label htmlFor="password">Password</label>
-
-            <div className="input-box">
-              <Lock size={19} />
-
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-
-              <button
-                type="button"
-                className="eye-button"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword
-                  ? <EyeOff size={19} />
-                  : <Eye size={19} />
-                }
-              </button>
-            </div>
-
-            {/* Error Message */}
-            {error && (
-              <p className="login-error" role="alert">
-                {error}
-              </p>
-            )}
-
-            {/* Remember and Forgot Password */}
-            <div className="login-options">
-
-              <label className="remember">
-                <input type="checkbox" />
-                Remember me
-              </label>
-
-              <a href="/forgot-password">
-                Forgot Password?
-              </a>
-
-            </div>
-
-            {/* Login Button */}
+          <label htmlFor="password">Password</label>
+          <div className={`input-box${error ? ' is-invalid' : ''}`}>
+            <Lock size={19} aria-hidden="true" />
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(event) => {
+                setPassword(event.target.value);
+                if (error) setError('');
+              }}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'login-error' : undefined}
+              required
+            />
             <button
-              className="login-button"
-              type="submit"
-              disabled={loading}
+              type="button"
+              className="eye-button"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowPassword((visible) => !visible)}
             >
-              {loading ? 'Signing In...' : 'Sign In'}
-              {!loading && <ArrowRight size={18} />}
+              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
             </button>
+          </div>
 
-          </form>
+          {error && (
+            <p className="auth-field-error" id="login-error" role="alert">
+              <CircleAlert size={14} aria-hidden="true" />
+              {error}
+            </p>
+          )}
 
-          {/* Register Link */}
-          <p className="signup-text">
-            Don't have an account?
-            {' '}
-            <a href="/register">Create Account</a>
-          </p>
+          <div className="login-options">
+            <label className="remember">
+              <input type="checkbox" />
+              Remember me
+            </label>
+            <a href="/forgot-password">Forgot Password?</a>
+          </div>
 
-        </div>
-      </motion.div>
+          <button className="login-button" type="submit" disabled={loading}>
+            {loading ? (
+              <>
+                <LoaderCircle className="auth-spinner" size={18} aria-hidden="true" />
+                Signing In…
+              </>
+            ) : (
+              <>
+                Sign In <ArrowRight size={18} />
+              </>
+            )}
+          </button>
+        </form>
 
-    </div>
+        <p className="signup-text">
+          Don&apos;t have an account? <a href="/register">Create Account</a>
+        </p>
+      </div>
+    </AuthLayout>
   );
 }
 

@@ -37,7 +37,8 @@
   
 }
 
-.masked-heading-video video {
+.masked-heading-video video,
+.masked-heading-video img {
   width: 100%;
   height: 100%;
   display: block;
