@@ -50,6 +50,7 @@
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  z-index: 0;
 }
 
 .register-left::before {
@@ -57,8 +58,8 @@
   height: 350px;
   top: -130px;
   right: -100px;
-  background: radial-gradient(circle, rgba(217,184,117,.2), transparent 70%);
-  animation: registerGlowMove 8s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(166,107,134,.32), transparent 70%);
+  animation: registerGlowMove 14s ease-in-out infinite alternate;
 }
 
 .register-left::after {
@@ -66,19 +67,27 @@
   height: 300px;
   bottom: -100px;
   left: -100px;
-  background: radial-gradient(circle, rgba(166,107,134,.25), transparent 70%);
-  animation: registerGlowMove 10s ease-in-out infinite alternate-reverse;
+  background: radial-gradient(circle, rgba(217,184,117,.13), rgba(166,107,134,.2), transparent 70%);
+  animation: registerGlowMove 18s ease-in-out infinite alternate-reverse;
 }
 
 .register-left h1 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 44px;
   letter-spacing: 6px;
-  color: var(--gold);
+  color: transparent;
+  background: linear-gradient(110deg, var(--gold) 0%, var(--gold) 38%, rgba(255,255,255,.82) 48%, var(--gold) 58%, var(--gold) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-bottom: 45px;
   position: relative;
   z-index: 1;
-  animation: registerFadeUp .8s ease both;
+  animation:
+    registerLetterSpacing .9s .1s both cubic-bezier(.22, 1, .36, 1),
+    registerShimmer 6s 1s ease-in-out infinite;
 }
 
 .register-left h2 {
@@ -89,7 +98,10 @@
   letter-spacing: -1.5px;
   position: relative;
   z-index: 1;
-  animation: registerFadeUp .8s .15s ease both;
+}
+
+.register-left h2 span {
+  display: block;
 }
 
 .register-left p {
@@ -99,7 +111,6 @@
   font-size: 15px;
   position: relative;
   z-index: 1;
-  animation: registerFadeUp .8s .3s ease both;
 }
 
 .register-footer {
@@ -110,7 +121,6 @@
   text-transform: uppercase;
   position: relative;
   z-index: 1;
-  animation: registerFadeUp .8s .45s ease both;
 }
 
 /* DECORATION */
@@ -122,7 +132,6 @@
   width: 280px;
   height: 280px;
   pointer-events: none;
-  animation: registerFloat 7s ease-in-out infinite;
 }
 
 .register-circle {
@@ -134,6 +143,8 @@
   width: 250px;
   height: 250px;
   border: 1px solid var(--gold);
+  transform-origin: center;
+  animation: registerRing 19s linear infinite, registerPulse 7s ease-in-out infinite;
 }
 
 .register-decoration .circle-two {
@@ -142,6 +153,8 @@
   top: 35px;
   left: 35px;
   border: 1px solid var(--peach);
+  transform-origin: center;
+  animation: registerRingReverse 24s linear infinite, registerPulse 7s 1s ease-in-out infinite;
 }
 
 .register-decoration .circle-three {
@@ -151,6 +164,7 @@
   left: 70px;
   background: linear-gradient(135deg, var(--gold), var(--pink));
   opacity: .8;
+  animation: registerFloat 6s ease-in-out infinite;
 }
 
 /* RIGHT SECTION */
@@ -176,7 +190,6 @@
   border: 1px solid white;
   border-radius: 25px;
   box-shadow: 0 25px 70px rgba(50,41,47,.10);
-  animation: registerAppear .8s ease both;
 }
 
 /* HEADING */
@@ -208,12 +221,18 @@
 
 /* LABELS */
 
-.register-card form > label {
+.register-field > label {
   display: block;
   margin: 14px 0 7px;
   color: var(--charcoal);
   font-size: 13px;
   font-weight: 700;
+  transition: color .25s, transform .25s;
+}
+
+.register-field:focus-within > label {
+  color: var(--pink);
+  transform: translateX(2px);
 }
 
 /* INPUTS */
@@ -234,9 +253,23 @@
 
 .register-input:focus-within {
   background: white;
-  border-color: var(--charcoal);
-  box-shadow: 0 0 0 3px rgba(50,41,47,.07);
-  transform: translateY(-1px);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(166,107,134,.13);
+  transform: scale(1.01);
+}
+
+.register-input:focus-within svg {
+  color: var(--charcoal);
+  transition: color .25s;
+}
+
+.register-input.is-match {
+  border-color: #5D9C73;
+  box-shadow: 0 0 0 2px rgba(93,156,115,.1);
+}
+
+.register-input.is-invalid {
+  border-color: #C65B69;
 }
 
 .register-input input {
@@ -270,13 +303,22 @@
 }
 
 .register-select:focus {
-  border-color: var(--charcoal);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(166,107,134,.13);
+  transform: scale(1.01);
+}
+
+.register-select {
+  transition: border-color .25s, box-shadow .25s, transform .25s;
 }
 
 /* EYE BUTTON */
 
 .register-eye {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
   border: none;
   background: transparent;
   color: var(--pink);
@@ -287,16 +329,62 @@
   color: var(--charcoal);
 }
 
-/* PASSWORD HINT */
+.register-eye-icon {
+  display: flex;
+}
 
-.register-hint {
+.register-password-rules {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
   color: var(--muted);
-  font-size: 10px;
-  margin: 7px 0 0;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow: hidden;
+}
+
+.register-password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color .2s;
+}
+
+.register-password-rules li svg {
+  opacity: .35;
+  transition: opacity .2s, transform .2s;
+}
+
+.register-password-rules li.is-met {
+  color: #43835A;
+}
+
+.register-password-rules li.is-met svg {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.register-access-field {
+  overflow: hidden;
+}
+
+.register-confirm-field {
+  transform-origin: center;
+}
+
+.register-error {
+  color: #B04454;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+  overflow: hidden;
 }
 
 /* TERMS */
+
+.register-terms-field {
+  position: relative;
+}
 
 .register-terms {
   display: flex !important;
@@ -306,11 +394,54 @@
   font-size: 12px !important;
   font-weight: 500 !important;
   color: var(--muted) !important;
+  cursor: pointer;
+  position: relative;
 }
 
 .register-terms input {
-  accent-color: var(--charcoal);
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
   cursor: pointer;
+  margin: 0;
+}
+
+.register-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #D6CDD1;
+  border-radius: 5px;
+  background: #FAF9F7;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.register-checkbox svg {
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+}
+
+.register-checkbox path {
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.register-terms input:checked + .register-checkbox {
+  border-color: var(--charcoal);
+  background: var(--charcoal);
+  animation: registerCheckboxPop .24s ease-out;
+}
+
+.register-terms input:focus-visible + .register-checkbox {
+  box-shadow: 0 0 0 3px rgba(166,107,134,.2);
 }
 
 /* BUTTON */
@@ -329,20 +460,37 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: .3s;
+  transition: box-shadow .3s, background-position .3s, transform .3s;
+  background-size: 180% 100%;
+  background-position: 0 0;
+}
+
+.route-transition {
+  min-height: 100vh;
 }
 
 .register-button:hover {
-  transform: translateY(-3px);
+  background-position: 100% 0;
   box-shadow: 0 10px 25px rgba(50,41,47,.2);
 }
 
-.register-button svg {
+.register-button > svg {
   transition: transform .3s;
 }
 
-.register-button:hover svg {
+.register-button:hover > svg {
   transform: translateX(5px);
+}
+
+.register-button.is-success {
+  background: linear-gradient(110deg, #3F7654, #60946A);
+  background-size: 100% 100%;
+  cursor: default;
+}
+
+.register-success-check {
+  display: flex;
+  align-items: center;
 }
 
 /* SIGN IN LINK */
@@ -371,38 +519,61 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-14px);
   }
 }
 
 @keyframes registerGlowMove {
   from {
-    transform: translate(0, 0);
+    transform: translate(-12px, -8px) scale(.96);
   }
   to {
-    transform: translate(-35px, 30px);
+    transform: translate(28px, 24px) scale(1.08);
   }
 }
 
-@keyframes registerFadeUp {
+@keyframes registerLetterSpacing {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    letter-spacing: 3px;
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    letter-spacing: 6px;
   }
 }
 
-@keyframes registerAppear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
+@keyframes registerShimmer {
+  0%, 70%, 100% {
+    background-position: 100% 0;
   }
+  82% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes registerRing {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes registerRingReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes registerPulse {
+  0%, 100% {
+    scale: 1;
+  }
+  50% {
+    scale: .94;
+  }
+}
+
+@keyframes registerCheckboxPop {
+  50% {
+    scale: 1.15;
   }
 }
 
@@ -448,6 +619,11 @@
     display: none;
   }
 
+  .register-left::before,
+  .register-left::after {
+    animation-duration: 0s;
+  }
+
   .register-right {
     min-height: auto;
     padding: 25px 15px 40px;
@@ -466,5 +642,6 @@
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
