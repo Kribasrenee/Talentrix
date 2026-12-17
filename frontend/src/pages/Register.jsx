@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useAnimationControls } from 'framer-motion';
 import {
@@ -12,6 +13,9 @@ function Register() {
   const [passwordFocused, setPasswordFocused] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState('');
+
   const confirmAnimation = useAnimationControls();
   const termsAnimation = useAnimationControls();
 
@@ -36,6 +40,8 @@ function Register() {
     const nextValue = type === 'checkbox' ? checked : value;
 
     setIsSuccess(false);
+    setApiError('');
+
     setFormData((current) => ({
       ...current,
       [name]: nextValue,
@@ -51,13 +57,18 @@ function Register() {
     }
   };
 
-  const handleRegister = (e) => {
+  // Register user using FastAPI backend
+  const handleRegister = async (e) => {
     e.preventDefault();
+
+    setApiError('');
+    setIsSuccess(false);
 
     const nextErrors = {
       passwordMismatch: formData.password !== formData.confirmPassword,
       terms: !formData.terms
     };
+
     setErrors(nextErrors);
 
     if (nextErrors.passwordMismatch) {
@@ -76,8 +87,51 @@ function Register() {
 
     if (nextErrors.passwordMismatch || nextErrors.terms) return;
 
-    setIsSuccess(true);
-    alert('Registration form validated successfully!');
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/auth/register',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            full_name: formData.name.trim(),
+            email: formData.email.trim().toLowerCase(),
+            password: formData.password,
+            role: formData.role.toLowerCase(),
+            access_code: formData.role === 'Candidate'
+              ? null
+              : formData.accessCode
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Registration failed. Please try again.'
+        );
+      }
+
+      setIsSuccess(true);
+
+      alert('Account created successfully! Please sign in.');
+
+      window.location.href = '/';
+
+    } catch (error) {
+      setApiError(
+        error.message === 'Failed to fetch'
+          ? 'Cannot connect to the server. Please check whether the backend is running.'
+          : error.message
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const eyeIcon = (visible) => (
@@ -179,6 +233,12 @@ function Register() {
               visible: { transition: { delayChildren: 0.3, staggerChildren: 0.08 } }
             }}
           >
+            {apiError && (
+              <p className="register-error" role="alert">
+                {apiError}
+              </p>
+            )}
+
             <motion.div className="register-field" variants={formItem}>
               <label htmlFor="name">Full Name</label>
               <div className="register-input">
@@ -390,13 +450,16 @@ function Register() {
             <motion.button
               className={`register-button${isSuccess ? ' is-success' : ''}`}
               type="submit"
+              disabled={loading}
               variants={formItem}
-              whileHover={!isSuccess ? { y: -2 } : undefined}
-              whileTap={!isSuccess ? { scale: 0.97 } : undefined}
+              whileHover={!isSuccess && !loading ? { y: -2 } : undefined}
+              whileTap={!isSuccess && !loading ? { scale: 0.97 } : undefined}
             >
-              {isSuccess ? (
+              {loading ? (
+                'Creating Account...'
+              ) : isSuccess ? (
                 <>
-                  Account Validated
+                  Account Created
                   <motion.span
                     className="register-success-check"
                     initial={{ scale: 0 }}

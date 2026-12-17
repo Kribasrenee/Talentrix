@@ -6,10 +6,64 @@ import '../styles/Login.css';
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    alert('Login form validated successfully!');
+
+    setError('');
+    setLoading(true);
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password: password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Login failed. Please try again.');
+      }
+
+      // Store JWT token and user details
+      localStorage.setItem('access_token', data.access_token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+
+      // Temporary success message
+      alert(`Welcome back, ${data.user.full_name}!`);
+
+      // Role-based redirection will be connected to your App.jsx routes.
+      const role = data.user.role;
+
+      if (role === 'hr') {
+        window.location.href = '/hr-dashboard';
+      } else if (role === 'candidate') {
+        window.location.href = '/candidate-dashboard';
+      } else if (role === 'interviewer') {
+        window.location.href = '/interviewer-dashboard';
+      } else {
+        setError('Unknown user role.');
+      }
+
+    } catch (err) {
+      setError(
+        err.message === 'Failed to fetch'
+          ? 'Cannot connect to the server. Please check whether the backend is running.'
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -72,6 +126,8 @@ function Login() {
                 id="email"
                 type="email"
                 placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
@@ -86,9 +142,8 @@ function Login() {
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
-                minLength={8}
-                pattern="(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}"
-                title="Password must contain at least 8 characters, 1 uppercase letter and 1 special symbol."
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
 
@@ -104,9 +159,12 @@ function Login() {
               </button>
             </div>
 
-            <p className="password-hint">
-              Minimum 8 characters, 1 uppercase letter and 1 special symbol.
-            </p>
+            {/* Error Message */}
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
 
             {/* Remember and Forgot Password */}
             <div className="login-options">
@@ -123,8 +181,13 @@ function Login() {
             </div>
 
             {/* Login Button */}
-            <button className="login-button" type="submit">
-              Sign In <ArrowRight size={18} />
+            <button
+              className="login-button"
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? 'Signing In...' : 'Sign In'}
+              {!loading && <ArrowRight size={18} />}
             </button>
 
           </form>
