@@ -1,10 +1,19 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation
+} from 'react-router-dom';
+
 import { pageTransition } from './animations';
+
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Landing from './pages/Landing';
+import Candidate from './pages/candidate/Candidate';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -23,7 +32,14 @@ function AnimatedRoutes() {
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="*" element={<Navigate to="/" />} />
+<Route path="/applied-jobs" element={<Candidate />} />
+          {/* Candidate Dashboard */}
+          <Route
+            path="/candidate-dashboard"
+            element={<Candidate />}
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

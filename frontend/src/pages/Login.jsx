@@ -65,7 +65,7 @@ function Login() {
       }
 
       const redirectByRole = {
-        hr: '/hr-dashboard',
+        hr: '/hr/dashboard',
         candidate: '/candidate-dashboard',
         interviewer: '/interviewer-dashboard',
       };
@@ -190,3 +190,4 @@ function Login() {
 }
 
 export default Login;
+
