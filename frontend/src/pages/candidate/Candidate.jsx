@@ -633,21 +633,16 @@ const showLabels = isMobile || expanded;
   };
 const navigationItems = [
   {
-    label: 'Dashboard',
-    icon: LayoutDashboard,
-    onClick: () => {
-      setMobileMenuOpen(false);
-      navigate('/candidate-dashboard');
-    }
-  },
-  {
-    label: 'Find Jobs',
-    icon: Search,
-    onClick: () => {
-      setShowSavedOnly(false);
-      goTo('job-search', 'Find Jobs');
-    }
-  },
+  label: 'Dashboard',
+  icon: LayoutDashboard,
+  onClick: () => {
+    setShowSavedOnly(false);
+    setActiveNav('Dashboard');
+    setMobileMenuOpen(false);
+    navigate('/candidate-dashboard');
+  }
+},
+  
   {
     label: 'My Resume',
     icon: FileText,
