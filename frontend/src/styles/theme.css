@@ -1,0 +1,260 @@
+:root {
+  /* Plum */
+  --plum-dark: #2b2228;
+  --plum: #3a2f37;
+
+  /* Gold */
+  --gold: #d9b872;
+  --gold-deep: #8a6a24;
+
+  /* Light surfaces */
+  --bg: #faf8f4;
+  --card: #ffffff;
+  --border: rgba(138, 106, 36, 0.18);
+
+  /* Text */
+  --text: #2b2228;
+  --muted: #6f6469;
+  --muted-dark: #d5cbd1;
+
+  /* Status */
+  --success: #2f7452;
+  --success-dot: #3f8f68;
+
+  --theme-page: var(--bg);
+  --theme-surface: #FFFFFF;
+  --theme-surface-soft: var(--bg);
+  --theme-surface-muted: #F5F3EF;
+  --theme-border: var(--border);
+  --theme-border-strong: var(--gold);
+  --theme-text: var(--text);
+  --theme-muted: var(--muted);
+  --theme-muted-soft: #6f6469;
+  --theme-wine: var(--plum-dark);
+  --theme-wine-soft: var(--plum);
+  --theme-olive: var(--plum);
+  --theme-gold: var(--gold);
+  --theme-gold-deep: var(--gold-deep);
+  --theme-gold-rgb: 217, 184, 114;
+  --theme-gold-deep-rgb: 138, 106, 36;
+  --theme-muted-rgb: 111, 100, 105;
+  --theme-wine-rgb: 43, 34, 40;
+  --theme-shadow-rgb: 43, 34, 40;
+  --theme-white-rgb: 255, 255, 255;
+  --theme-success-rgb: 53, 102, 75;
+  --theme-danger-rgb: 163, 75, 75;
+  --theme-sidebar-text: #FFFFFF;
+  --theme-sidebar-muted: var(--muted-dark);
+  --theme-success: var(--success);
+  --theme-success-bg: #E8F3ED;
+  --theme-warning: var(--gold-deep);
+  --theme-warning-bg: #F7F1DF;
+  --theme-danger: #A34B4B;
+  --theme-danger-bg: #F8EAEA;
+  --theme-info: #455D67;
+  --theme-info-bg: #EDF3F4;
+
+  --theme-radius-xs: 6px;
+  --theme-radius-sm: 8px;
+  --theme-radius-control: 12px;
+  --theme-radius-button: 14px;
+  --theme-radius-card: 16px;
+  --theme-radius-card-lg: 24px;
+  --theme-radius-hero: 26px;
+  --theme-radius-pill: 999px;
+  --theme-radius-circle: 50%;
+
+  --theme-shadow-soft: 0 8px 24px rgba(var(--theme-shadow-rgb), 0.08);
+  --theme-shadow-card: 0 12px 30px rgba(var(--theme-shadow-rgb), 0.12);
+  --theme-shadow-modal: 0 20px 60px rgba(var(--theme-shadow-rgb), 0.18);
+  --theme-shadow-primary: 0 8px 20px rgba(var(--theme-shadow-rgb), 0.18);
+  --theme-shadow-focus: 0 0 0 3px rgba(var(--theme-gold-rgb), 0.2);
+  --theme-shadow-focus-danger: 0 0 0 3px rgba(var(--theme-danger-rgb), 0.12);
+  --theme-shadow-autofill: 0 0 0 1000px var(--theme-surface) inset;
+  --theme-shadow-hero-rings:
+    0 0 0 28px rgba(var(--theme-gold-rgb), 0.045),
+    0 0 0 58px rgba(var(--theme-gold-rgb), 0.035),
+    0 0 0 90px rgba(var(--theme-gold-rgb), 0.025);
+  --theme-shadow-glow:
+    0 5px 18px rgba(var(--theme-shadow-rgb), 0.16),
+    0 0 calc(12px * var(--glow)) rgba(var(--theme-gold-rgb), 0.2);
+  --theme-shadow-glow-hover:
+    0 10px 28px rgba(var(--theme-shadow-rgb), 0.2),
+    0 0 calc(25px * var(--glow)) rgba(var(--theme-gold-rgb), 0.35),
+    0 0 calc(18px * var(--glow)) rgba(var(--theme-gold-rgb), 0.22);
+  --theme-text-shadow-accent: 0 0 8px rgba(var(--theme-gold-rgb), 0.48);
+  --theme-filter-shadow-accent: 0 0 4px rgba(var(--theme-gold-rgb), 0.45);
+
+  --font-display: 'Outfit', 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --text: var(--theme-muted);
+  --text-secondary: var(--theme-muted);
+  --text-h: var(--theme-text);
+  --bg: var(--theme-page);
+  --border: var(--theme-border);
+  --code-bg: var(--theme-surface-muted);
+  --accent: var(--theme-gold-deep);
+  --accent-bg: rgba(var(--theme-gold-rgb), 0.12);
+  --accent-border: rgba(var(--theme-gold-deep-rgb), 0.35);
+  --social-bg: var(--theme-surface-soft);
+  --shadow: var(--theme-shadow-soft);
+  --sans: var(--font-body);
+  --heading: var(--font-display);
+  --mono: ui-monospace, Consolas, monospace;
+  --radius: var(--theme-radius-button);
+
+  --hr-bg: var(--theme-page);
+  --hr-sidebar: var(--theme-wine);
+  --hr-card: var(--theme-surface);
+  --hr-card-hover: var(--theme-surface-soft);
+  --hr-border: rgba(var(--theme-gold-deep-rgb), 0.18);
+  --hr-text: var(--theme-text);
+  --hr-muted: var(--theme-muted);
+  --hr-plum: var(--theme-wine-soft);
+  --hr-gold: var(--theme-gold);
+  --hr-gold-deep: var(--theme-gold-deep);
+
+  --auth-plum: var(--theme-text);
+  --auth-plum-light: var(--theme-wine-soft);
+  --auth-gold: var(--theme-gold);
+  --auth-gold-deep: var(--theme-gold-deep);
+  --auth-paper: var(--theme-page);
+  --auth-muted: var(--theme-muted);
+  --auth-red: var(--theme-danger);
+
+  --accent-deep-gold: var(--theme-gold-deep);
+  --theme-plum: var(--theme-wine-soft);
+  --features-bg: var(--theme-page);
+  --features-surface: var(--theme-surface);
+  --features-preview: var(--theme-surface-soft);
+  --features-accent: var(--theme-gold-deep);
+  --features-heading: var(--theme-text);
+  --features-body: var(--theme-muted);
+  --features-border: var(--theme-border);
+}
+
+html[data-theme='dark'] {
+  --theme-page: #151015;
+  --theme-surface: #211A20;
+  --theme-surface-soft: #191419;
+  --theme-surface-muted: #2A2228;
+  --theme-border: #3A2F37;
+  --theme-border-strong: #5A4A50;
+  --theme-text: #F3ECE4;
+  --theme-muted: #B5A9B1;
+  --theme-muted-soft: #C6BBC1;
+  --theme-wine: #151015;
+  --theme-wine-soft: #211A20;
+  --theme-olive: #D9B766;
+  --theme-gold: #D9B766;
+  --theme-gold-deep: #D9B766;
+  --theme-gold-rgb: 217, 183, 102;
+  --theme-gold-deep-rgb: 217, 183, 102;
+  --theme-muted-rgb: 181, 169, 177;
+  --theme-wine-rgb: 21, 16, 21;
+  --theme-shadow-rgb: 0, 0, 0;
+  --theme-sidebar-text: #F3ECE4;
+  --theme-sidebar-muted: #B5A9B1;
+  --theme-success: #5FB984;
+  --theme-success-bg: #20372C;
+  --theme-warning: #D9B766;
+  --theme-warning-bg: #372D1F;
+  --theme-danger: #E58A8A;
+  --theme-danger-bg: #402326;
+  --theme-info: #91AFC0;
+  --theme-info-bg: #243139;
+  --theme-white-rgb: 33, 26, 32;
+
+  --text: var(--theme-text);
+  --text-secondary: var(--theme-muted);
+  --text-h: var(--theme-text);
+  --bg: var(--theme-page);
+  --border: var(--theme-border);
+  --code-bg: var(--theme-surface-muted);
+  --accent: var(--theme-gold);
+  --accent-bg: rgba(var(--theme-gold-rgb), 0.14);
+  --accent-border: rgba(var(--theme-gold-rgb), 0.42);
+  --social-bg: var(--theme-surface-soft);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+
+  --hr-bg: var(--theme-page);
+  --hr-sidebar: var(--theme-wine);
+  --hr-card: var(--theme-surface);
+  --hr-card-hover: var(--theme-surface-soft);
+  --hr-border: var(--theme-border);
+  --hr-text: var(--theme-text);
+  --hr-muted: var(--theme-muted);
+  --hr-plum: var(--theme-wine-soft);
+  --hr-gold: var(--theme-gold);
+  --hr-gold-deep: var(--theme-gold-deep);
+
+  --auth-plum: var(--theme-text);
+  --auth-plum-light: var(--theme-wine-soft);
+  --auth-gold: var(--theme-gold);
+  --auth-gold-deep: var(--theme-gold-deep);
+  --auth-paper: var(--theme-page);
+  --auth-muted: var(--theme-muted);
+  --auth-red: var(--theme-danger);
+}
+
+html[data-theme='dark'] body,
+html[data-theme='dark'] .hr-app,
+html[data-theme='dark'] .landing-page,
+html[data-theme='dark'] .auth-page,
+html[data-theme='dark'] .auth-main {
+  background: #151015;
+  color: #F3ECE4;
+}
+
+html[data-theme='dark'] .auth-card,
+html[data-theme='dark'] .auth-back-link,
+html[data-theme='dark'] .hr-panel,
+html[data-theme='dark'] .hr-stat-card,
+html[data-theme='dark'] .hr-welcome,
+html[data-theme='dark'] .hr-jobs-stat-card,
+html[data-theme='dark'] .hr-job-opening-card,
+html[data-theme='dark'] .analytics-panel,
+html[data-theme='dark'] .analytics-stat-card,
+html[data-theme='dark'] .pi-content-card,
+html[data-theme='dark'] .pi-stat-card,
+html[data-theme='dark'] .pi-modal,
+html[data-theme='dark'] .im-directory-section,
+html[data-theme='dark'] .im-stat-card,
+html[data-theme='dark'] .im-interviewer-card,
+html[data-theme='dark'] .im-modal,
+html[data-theme='dark'] .im-details-modal {
+  background: #211A20;
+  border-color: #3A2F37;
+  color: #F3ECE4;
+}
+
+html[data-theme='dark'] .auth-brand-panel {
+  background:
+    radial-gradient(ellipse at 82% 17%, rgba(217, 183, 102, 0.12), transparent 38%),
+    linear-gradient(145deg, #211A20, #151015);
+}
+
+html[data-theme='dark'] .hr-primary-button,
+html[data-theme='dark'] .hr-jobs-create-button,
+html[data-theme='dark'] .analytics-export-btn,
+html[data-theme='dark'] .pi-export-btn,
+html[data-theme='dark'] .im-primary-btn,
+html[data-theme='dark'] .login-button,
+html[data-theme='dark'] .register-button {
+  background: #D9B766;
+  border-color: #D9B766;
+  color: #151015;
+}
+
+html[data-theme='dark'] .hr-stat-icon,
+html[data-theme='dark'] .hr-jobs-stat-icon,
+html[data-theme='dark'] .analytics-stat-icon,
+html[data-theme='dark'] .pi-stat-icon,
+html[data-theme='dark'] .im-stat-icon,
+html[data-theme='dark'] .hr-brand-icon,
+html[data-theme='dark'] .hr-job-icon,
+html[data-theme='dark'] .hr-note-icon {
+  background: #D9B766;
+  color: #151015;
+}

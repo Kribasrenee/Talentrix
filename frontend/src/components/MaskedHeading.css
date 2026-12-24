@@ -55,7 +55,7 @@
 
   background: radial-gradient(
     circle var(--spot-size) at var(--spot-x) var(--spot-y),
-    rgba(255,255,255,.15),
+    rgba(var(--theme-white-rgb), .15),
     transparent 75%
   );
 }

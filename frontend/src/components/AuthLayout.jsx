@@ -1,7 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { AlertCircle, ArrowLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles/Auth.css';
+import ThemeToggle from './ThemeToggle.jsx';
+import { useTheme } from '../theme/ThemeContext.jsx';
+import SplitFlapText from './SplitFlapText.jsx';
+
+const Topography = lazy(() => import('./Topography.jsx'));
 
 function AuthToast({ toast, onDismiss }) {
   const dismissRef = useRef(onDismiss);
@@ -91,17 +96,60 @@ function AuthProgress() {
   );
 }
 
-function AuthLayout({ page, heading, description, children, toast, onToastDismiss }) {
+function AuthLayout({ page, description, children, toast, onToastDismiss }) {
+  const { theme } = useTheme();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   return (
     <div className={`auth-page auth-page--${page}`}>
       <div className="auth-layout">
         <aside className="auth-brand-panel">
+          <Suspense fallback={null}>
+            <Topography
+              className="auth-topography-effect"
+              color={theme === 'dark' ? '#d9b766' : '#d9b872'}
+              lineCount={16}
+              lineWidth={0.65}
+              majorLines
+              elevation={1}
+              scale={1.4}
+              tilt={38}
+              speed={reduceMotion ? 0 : 0.12}
+              fog={0.58}
+              glow={0.3}
+              brightness={theme === 'dark' ? 0.7 : 0.5}
+              opacity={theme === 'dark' ? 0.16 : 0.1}
+              mouseInteraction={!reduceMotion}
+              hoverEffect="trace"
+              markers="none"
+              intro={!reduceMotion}
+              lightMode={false}
+              aria-hidden="true"
+            />
+          </Suspense>
           <Link className="auth-logo" to="/" aria-label="Talentrix home">
             <span>TALENT</span><strong>RIX</strong>
           </Link>
 
           <div className="auth-brand-copy">
-            <h1>{heading}</h1>
+            <SplitFlapText
+              text={page === 'login'
+                ? 'Connecting Talent with Opportunity.'
+                : 'Your Next Opportunity Starts Here.'}
+              padTo={page === 'login' ? 39 : 36}
+              align="left"
+              loop={false}
+              intro={!reduceMotion}
+              tileStyle="minimal"
+              flipsPerChar={reduceMotion ? 0 : 5}
+              stagger={reduceMotion ? 0 : 0.018}
+              flipDuration={reduceMotion ? 0 : 0.09}
+              fontSize={50}
+              gap={1}
+              tileColor="transparent"
+              textColor="#FFFFFF"
+              className="auth-brand-title"
+            />
             <p>{description}</p>
           </div>
 
@@ -113,6 +161,7 @@ function AuthLayout({ page, heading, description, children, toast, onToastDismis
         </aside>
 
         <main className="auth-main">
+          <ThemeToggle className="auth-theme-toggle" />
           <div className="auth-wave-lines" aria-hidden="true">
             <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice">
               <path d="M-80 250C120 70 245 110 390 260s255 215 435 20 240-170 345-80" />

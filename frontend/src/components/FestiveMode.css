@@ -1,0 +1,480 @@
+:root {
+  --festive-plum: #3B2F38;
+  --festive-gold: #C9A24D;
+  --festive-white: #FFFEFA;
+}
+
+.festive-snowfall {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.festive-santa-ride {
+  position: absolute;
+  top: 20px;
+  left: -140px;
+  display: block;
+  width: 90px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(59, 47, 56, 0.18));
+  animation: festive-santa-traverse 26s linear infinite;
+  will-change: left, transform;
+}
+
+.festive-santa-ride--landing {
+  top: 64px;
+}
+
+.festive-santa-ride--hr {
+  top: 29px;
+}
+
+.festive-snowflake {
+  position: absolute;
+  top: -8px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: var(--festive-gold);
+  box-shadow: 0 0 4px rgba(201, 162, 77, 0.38);
+  animation: festive-snowfall-drift linear infinite;
+}
+
+.festive-controls {
+  position: fixed;
+  z-index: 12000;
+  inset: 0;
+  pointer-events: none;
+}
+
+.festive-mode-toggle {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--festive-gold);
+  border-radius: 999px;
+  background: var(--festive-white);
+  color: var(--festive-plum);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.festive-mode-toggle svg {
+  flex: 0 0 auto;
+  color: var(--festive-plum);
+}
+
+.festive-mode-toggle:focus-visible {
+  outline: 2px solid var(--festive-gold);
+  outline-offset: 3px;
+}
+
+.festive-mode-enabled .hr-topbar::after,
+.festive-mode-enabled .navbar::after,
+.festive-mode-enabled .auth-layout::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  height: 14px;
+  background:
+    radial-gradient(
+      circle at 50% 10px,
+      var(--festive-gold) 0 2px,
+      rgba(201, 162, 77, 0.28) 3px 4px,
+      transparent 5px
+    ) 0 0 / 36px 14px repeat-x,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 17px,
+      rgba(201, 162, 77, 0.72) 17px 18px,
+      transparent 18px 36px
+    ) 0 0 / 36px 9px repeat-x,
+    linear-gradient(rgba(201, 162, 77, 0.55), rgba(201, 162, 77, 0.55))
+      0 0 / 100% 1px no-repeat;
+  filter: drop-shadow(0 1px 3px rgba(201, 162, 77, 0.25));
+  pointer-events: none;
+  animation: festive-lights-twinkle 3.8s ease-in-out infinite;
+}
+
+.festive-mode-enabled .hr-topbar::after,
+.festive-mode-enabled .navbar::after {
+  right: 10px;
+  bottom: -11px;
+  left: 10px;
+}
+
+.festive-mode-enabled .auth-layout::after {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.festive-mode-toggle--hr {
+  position: relative;
+  order: 1;
+  flex: 0 0 auto;
+}
+
+.hr-topbar-right:has(.festive-mode-toggle--hr) .hr-profile-wrapper {
+  order: 2;
+}
+
+.festive-mode-toggle--landing {
+  flex: 0 0 auto;
+}
+
+.festive-mode-toggle--auth {
+  position: absolute;
+  top: 22px;
+  right: 88px;
+}
+
+.festive-mode-enabled .brand-icon,
+.festive-mode-enabled .hr-brand-icon,
+.festive-mode-enabled .hr-avatar,
+.festive-mode-enabled .hr-settings-avatar {
+  position: relative;
+  overflow: visible;
+}
+
+.festive-mode-enabled .auth-logo {
+  overflow: visible;
+}
+
+.festive-mode-enabled :is(
+  .brand-icon,
+  .hr-brand-icon,
+  .auth-logo,
+  .hr-avatar,
+  .hr-settings-avatar
+)::before {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  top: -8px;
+  right: -1px;
+  width: 16px;
+  height: 13px;
+  background: linear-gradient(
+    to bottom,
+    var(--festive-plum) 0 70%,
+    var(--festive-gold) 71% 83%,
+    var(--festive-white) 84% 100%
+  );
+  clip-path: polygon(0 100%, 68% 0, 100% 100%);
+  pointer-events: none;
+}
+
+.festive-mode-enabled :is(
+  .brand-icon,
+  .hr-brand-icon,
+  .auth-logo,
+  .hr-avatar,
+  .hr-settings-avatar
+)::after {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  top: -10px;
+  right: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--festive-white);
+  box-shadow: 0 0 3px rgba(201, 162, 77, 0.45);
+  pointer-events: none;
+}
+
+.festive-mode-enabled :is(
+  .dashboard-empty:not(.dashboard-empty--strip),
+  .hr-jobs-empty,
+  .im-empty-state,
+  .analytics-empty,
+  .pi-empty,
+  .ip-empty-state
+) {
+  position: relative;
+}
+
+.festive-mode-enabled :is(
+  .dashboard-empty:not(.dashboard-empty--strip),
+  .hr-jobs-empty,
+  .im-empty-state,
+  .analytics-empty,
+  .pi-empty,
+  .ip-empty-state
+)::before,
+.festive-mode-enabled :is(
+  .dashboard-empty:not(.dashboard-empty--strip),
+  .hr-jobs-empty,
+  .im-empty-state,
+  .analytics-empty,
+  .pi-empty,
+  .ip-empty-state
+)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+}
+
+.festive-mode-enabled :is(
+  .dashboard-empty:not(.dashboard-empty--strip),
+  .hr-jobs-empty,
+  .im-empty-state,
+  .analytics-empty,
+  .pi-empty,
+  .ip-empty-state
+)::before {
+  width: 19px;
+  height: 16px;
+  border: 1px solid var(--festive-gold);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      var(--festive-gold) 43% 57%,
+      transparent 58%
+    ),
+    var(--festive-white);
+  opacity: 0.55;
+}
+
+.festive-mode-enabled :is(
+  .dashboard-empty:not(.dashboard-empty--strip),
+  .hr-jobs-empty,
+  .im-empty-state,
+  .analytics-empty,
+  .pi-empty,
+  .ip-empty-state
+)::after {
+  right: 9px;
+  bottom: 27px;
+  width: 25px;
+  height: 7px;
+  border: 1px solid var(--festive-gold);
+  border-radius: 2px;
+  background:
+    radial-gradient(
+      ellipse at 35% 55%,
+      transparent 24%,
+      var(--festive-gold) 28% 40%,
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 65% 55%,
+      transparent 24%,
+      var(--festive-gold) 28% 40%,
+      transparent 44%
+    ),
+    var(--festive-plum);
+  opacity: 0.65;
+}
+
+.festive-mode-enabled .hr-jobs-empty {
+  min-height: 100px;
+  justify-content: flex-end;
+  padding: 14px 18px 9px;
+  border: 1px dashed rgba(201, 162, 77, 0.65);
+  border-radius: 10px;
+  background: rgba(255, 254, 250, 0.62);
+}
+
+.festive-mode-enabled .hr-jobs-empty > div {
+  display: none;
+}
+
+.festive-mode-enabled .hr-jobs-empty h3 {
+  margin: 0 0 3px;
+  font-size: 12px;
+}
+
+.festive-mode-enabled .hr-jobs-empty p {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+html.festive-mode-enabled .hr-jobs-empty.hr-jobs-empty::before {
+  top: 27px;
+  right: auto;
+  bottom: auto;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 28px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 43%,
+      var(--festive-gold) 44% 56%,
+      transparent 57%
+    ),
+    var(--festive-white);
+  opacity: 0.95;
+}
+
+html.festive-mode-enabled .hr-jobs-empty.hr-jobs-empty::after {
+  top: 18px;
+  right: auto;
+  bottom: auto;
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 9px;
+  opacity: 0.95;
+}
+
+html.festive-mode-enabled :is(
+  .hr-primary-button,
+  .hr-jobs-create-button,
+  .im-primary-btn,
+  .analytics-export-btn,
+  .pi-export-btn,
+  .cta-primary-button,
+  .ip-button-primary
+) {
+  position: relative;
+}
+
+html.festive-mode-enabled :is(
+  .hr-primary-button,
+  .hr-jobs-create-button,
+  .im-primary-btn,
+  .analytics-export-btn,
+  .pi-export-btn,
+  .cta-primary-button,
+  .ip-button-primary
+)::before,
+html.festive-mode-enabled .login-button::after,
+html.festive-mode-enabled .shine-button-content::after {
+  content: '✦';
+  position: absolute;
+  z-index: 4;
+  top: -3px;
+  right: 7px;
+  color: var(--festive-gold);
+  font-size: 10px;
+  line-height: 1;
+  text-shadow:
+    -5px 6px 0 var(--festive-white),
+    4px 8px 0 var(--festive-gold);
+  pointer-events: none;
+  animation: festive-sparkle-burst 2.8s ease-in-out infinite;
+}
+
+html.festive-mode-enabled .login-button {
+  position: relative;
+}
+
+html.festive-mode-enabled .shine-button-content {
+  position: relative;
+}
+
+html.festive-mode-enabled .shine-button-content::after {
+  top: -5px;
+  right: -4px;
+}
+
+@keyframes festive-snowfall-drift {
+  from {
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    transform: translate3d(var(--flake-drift), 105vh, 0);
+  }
+}
+
+@keyframes festive-santa-traverse {
+  from {
+    left: -140px;
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  to {
+    left: calc(100% + 140px);
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes festive-lights-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes festive-sparkle-burst {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 760px) {
+  .festive-santa-ride {
+    width: 80px;
+  }
+
+  .festive-santa-ride--landing {
+    top: 23px;
+  }
+
+  .festive-santa-ride--hr {
+    top: 26px;
+  }
+
+  .festive-mode-toggle--hr {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    min-height: 34px;
+  }
+
+  .hr-topbar-right:has(.festive-mode-toggle--hr) .hr-profile-wrapper {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snowfall {
+    display: none;
+  }
+
+  .festive-mode-enabled .hr-topbar::after,
+  .festive-mode-enabled .navbar::after,
+  .festive-mode-enabled .auth-layout::after,
+  html.festive-mode-enabled :is(
+    .hr-primary-button,
+    .hr-jobs-create-button,
+    .im-primary-btn,
+    .analytics-export-btn,
+    .pi-export-btn,
+    .cta-primary-button,
+    .ip-button-primary
+  )::before,
+  html.festive-mode-enabled .login-button::after,
+  html.festive-mode-enabled .shine-button-content::after {
+    animation: none;
+  }
+}
