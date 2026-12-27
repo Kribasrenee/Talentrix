@@ -1769,20 +1769,6 @@
   font-size: 16px;
 }
 
-.hr-jobs-create-button::after {
-  position: absolute;
-  inset: -30% auto -30% -45%;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-  content: '';
-  transform: skewX(-20deg) translateX(-170%);
-}
-
-.hr-jobs-create-button:hover::after {
-  transform: skewX(-20deg) translateX(560%);
-  transition: transform 600ms ease;
-}
-
 .hr-jobs-stats {
   position: relative;
   gap: 18px;

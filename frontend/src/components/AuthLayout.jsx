@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import '../styles/Auth.css';
 import ThemeToggle from './ThemeToggle.jsx';
 import { useTheme } from '../theme/ThemeContext.jsx';
-import SplitFlapText from './SplitFlapText.jsx';
 
 const Topography = lazy(() => import('./Topography.jsx'));
 
@@ -96,7 +95,7 @@ function AuthProgress() {
   );
 }
 
-function AuthLayout({ page, description, children, toast, onToastDismiss }) {
+function AuthLayout({ page, heading, description, children, toast, onToastDismiss }) {
   const { theme } = useTheme();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -132,24 +131,7 @@ function AuthLayout({ page, description, children, toast, onToastDismiss }) {
           </Link>
 
           <div className="auth-brand-copy">
-            <SplitFlapText
-              text={page === 'login'
-                ? 'Connecting Talent with Opportunity.'
-                : 'Your Next Opportunity Starts Here.'}
-              padTo={page === 'login' ? 39 : 36}
-              align="left"
-              loop={false}
-              intro={!reduceMotion}
-              tileStyle="minimal"
-              flipsPerChar={reduceMotion ? 0 : 5}
-              stagger={reduceMotion ? 0 : 0.018}
-              flipDuration={reduceMotion ? 0 : 0.09}
-              fontSize={50}
-              gap={1}
-              tileColor="transparent"
-              textColor="#FFFFFF"
-              className="auth-brand-title"
-            />
+            <h1>{heading}</h1>
             <p>{description}</p>
           </div>
 
