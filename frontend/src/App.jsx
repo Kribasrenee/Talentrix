@@ -1,6 +1,6 @@
-
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+
 import {
   BrowserRouter,
   Routes,
@@ -17,8 +17,12 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Landing from './pages/Landing';
 
-// Candidate Pages
+// Candidate Layout and Pages
+import CandidateLayout from './layouts/CandidateLayout';
 import Candidate from './pages/candidate/Candidate';
+import CandidateProfile from './pages/candidate/CandidateProfile';
+import CandidateSettings from './pages/candidate/CandidateSettings';
+import CareerGuidance from './pages/candidate/CareerGuidance';
 
 // HR Layout and Pages
 import HRLayout from './layouts/HRLayout';
@@ -42,57 +46,33 @@ function AnimatedRoutes() {
         exit="exit"
       >
         <Routes location={location}>
-
           {/* Public Pages */}
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
           {/* Candidate Module */}
-          <Route
-            path="/candidate-dashboard"
-            element={<Candidate />}
-          />
-
-          <Route
-            path="/applied-jobs"
-            element={<Candidate />}
-          />
+          <Route path="/candidate" element={<CandidateLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<Candidate />} />
+            <Route path="profile" element={<CandidateProfile />} />
+            <Route path="applied-jobs" element={<Candidate />} />
+            <Route path="career-guidance" element={<CareerGuidance />} />
+            <Route path="settings" element={<CandidateSettings />} />
+          </Route>
 
           {/* HR Module */}
           <Route path="/hr" element={<HRLayout />}>
-            <Route
-              path="dashboard"
-              element={<HRDashboard />}
-            />
-
-            <Route
-              path="dashboard/jobs"
-              element={<JobOpenings />}
-            />
-
-            <Route
-              path="dashboard/interviewers"
-              element={<InterviewerManagement />}
-            />
-
-            <Route
-              path="dashboard/analytics"
-              element={<Analytics />}
-            />
-
-            <Route
-              path="dashboard/past-interviews"
-              element={<PastInterviews />}
-            />
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<HRDashboard />} />
+            <Route path="dashboard/jobs" element={<JobOpenings />} />
+            <Route path="dashboard/interviewers" element={<InterviewerManagement />} />
+            <Route path="dashboard/analytics" element={<Analytics />} />
+            <Route path="dashboard/past-interviews" element={<PastInterviews />} />
           </Route>
 
-          {/* Unknown Routes */}
-          <Route
-            path="*"
-            element={<Navigate to="/" replace />}
-          />
-
+          {/* Unknown Routes: keep this last */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
@@ -105,13 +85,16 @@ function App() {
       if (!(event.target instanceof Element)) return;
 
       const button = event.target.closest('button');
+
       if (!button || button.disabled) return;
 
       const bounds = button.getBoundingClientRect();
+
       button.style.setProperty(
         '--button-shine-x',
         `${event.clientX - bounds.left}px`
       );
+
       button.style.setProperty(
         '--button-shine-y',
         `${event.clientY - bounds.top}px`
@@ -119,6 +102,7 @@ function App() {
     };
 
     document.addEventListener('pointermove', updateButtonShine, true);
+
     return () => {
       document.removeEventListener('pointermove', updateButtonShine, true);
     };

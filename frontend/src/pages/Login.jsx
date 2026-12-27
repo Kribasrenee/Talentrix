@@ -66,7 +66,7 @@ function Login() {
 
       const redirectByRole = {
         hr: '/hr/dashboard',
-        candidate: '/candidate-dashboard',
+        candidate: '/candidate/dashboard',
         interviewer: '/interviewer-dashboard',
       };
       const destination = redirectByRole[data.user.role];
