@@ -13,10 +13,21 @@ if not DATABASE_URL:
     raise ValueError("DATABASE_URL is missing in .env file")
 
 # Create database connection
+# engine = create_engine(
+#     DATABASE_URL,
+#     pool_pre_ping=True,
+#     connect_args={"sslmode": "require"}
+# )
+
+DATABASE_URL = DATABASE_URL.replace(
+    "postgresql://",
+    "postgresql+pg8000://",
+    1
+)
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
-    connect_args={"sslmode": "require"}
+    connect_args={"ssl_context": True}
 )
 
 # Create database sessions

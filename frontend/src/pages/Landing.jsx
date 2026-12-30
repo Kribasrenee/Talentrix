@@ -23,6 +23,7 @@ import GhostFibers from '../components/GhostFibers.jsx';
 import InfiniteSpiral from '../components/InfiniteSpiral.jsx';
 import MaskedHeading from '../components/MaskedHeading.jsx';
 import ShineButton from '../components/ShineButton.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 import '../styles/Landing.css';
 
@@ -429,6 +430,7 @@ function Landing() {
           </div>
 
           <div className="nav-actions">
+            <ThemeToggle className="landing-theme-toggle" />
             <ShineButton
               to="/login"
               size="sm"

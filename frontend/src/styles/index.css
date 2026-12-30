@@ -1,7 +1,7 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  color: #172033;
-  background: #f7f8fb;
+  font-family: var(--font-body);
+  color: var(--theme-text);
+  background: var(--theme-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
