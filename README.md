@@ -1,66 +1,131 @@
 # TALENTRIX
 
-Starter structure for TALENTRIX, an AI-powered recruitment and interview management system. The project uses a modular monolith: the React client, Express API, and AI modules live in one repository and are not separate services.
+AI-powered recruitment and interview management platform built with a **FastAPI** backend and a **React + Vite** frontend, backed by **Supabase (PostgreSQL & Storage)**.
+
+---
 
 ## Requirements
 
-- Node.js 20 or later and npm
-- A Supabase project (PostgreSQL and Supabase Auth)
+- **Python** 3.11+ (with `pip`)
+- **Node.js** 20+ and **npm**
+- A **Supabase** project (PostgreSQL database, and optionally Supabase Storage for HR JD document uploads)
 
-## Configure environment
+---
 
-Create `client/.env` and `server/.env` using the variables below. Do not commit these files.
+## Project Layout
 
-`client/.env`:
+```text
+Talentrix-talentrix-integration/
+├── backend/
+│   ├── main.py                     # FastAPI entry point, Auth, Profiles, & Job APIs
+│   ├── database.py                 # SQLAlchemy + pg8000 PostgreSQL connection
+│   ├── dependencies.py             # JWT auth & role guards (hr, candidate, interviewer)
+│   ├── models.py                   # User, Job, InterviewerProfile, CandidateProfile, Application, Interview, Notification
+│   ├── schemas.py                  # Pydantic request/response schemas
+│   ├── requirements.txt            # Python dependencies
+│   ├── routers/
+│   │   ├── interviewer.py          # Interviewer dashboard, candidates, stages, feedback & notifications
+│   │   └── hr_interviews.py        # HR interview scheduling, interviewer profiles & candidate application/resume APIs
+│   └── uploads/resumes/            # Local resume storage served at /uploads/resumes/...
+└── frontend/
+    ├── package.json
+    └── src/
+        ├── App.jsx                 # App routes (Public, Candidate, HR, Interviewer)
+        ├── components/             # Shared UI, modals, ThemeToggle & ProtectedRoute
+        ├── layouts/                # CandidateLayout, HRLayout, InterviewerLayout
+        ├── features/               # Interview progress tracker & candidate profile store
+        ├── pages/
+        │   ├── Landing.jsx / Login.jsx / Register.jsx
+        │   ├── candidate/          # Candidate dashboard, profile, applied jobs, career guidance, settings
+        │   ├── hr/                 # HR dashboard, job openings, interviewer management, analytics, past interviews
+        │   └── interviewer/        # InterviewerDashboard, CandidateProfiles, InterviewStages
+        └── styles/
+```
+
+---
+
+## Environment Configuration
+
+### 1. Backend (`backend/.env`)
+
+Create `backend/.env` (do **not** commit this file):
 
 ```env
+DATABASE_URL=postgresql://your-db-user:your-url-encoded-password@your-host:5432/postgres
+HR_ACCESS_CODE=your-hr-access-code
+INTERVIEWER_ACCESS_CODE=your-interviewer-access-code
+JWT_SECRET_KEY=your-long-random-secret
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+# Optional: required for HR job description (PDF/DOCX) storage in Supabase bucket "jd-documents"
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+```
+
+> **Note:** URL-encode special characters in your database password (for example, `@` as `%40`). Never expose `SUPABASE_SERVICE_ROLE_KEY` or `JWT_SECRET_KEY` in the frontend.
+
+### 2. Frontend (`frontend/.env`, optional)
+
+By default, the frontend calls `http://127.0.0.1:8000`. Create `frontend/.env` only if you want to override the API URL or configure client-side Supabase keys:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-`server/.env`:
+---
 
-```env
-PORT=5000
-CLIENT_ORIGIN=http://localhost:5173
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-supabase-anon-key
-```
+## Running Locally
 
-Use the Supabase project URL and public anon key from your project's API settings. Never put a Supabase service-role key in the client or commit credentials.
-
-## Run the frontend
-
-In a terminal:
+### Start the Backend
 
 ```powershell
-cd TALENTRIX\client
-npm install
-npm run dev
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
 ```
 
-Vite serves the client at `http://localhost:5173`.
+- API base URL: `http://127.0.0.1:8000`
+- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 
-## Run the backend
+### Start the Frontend
 
 In a second terminal:
 
 ```powershell
-cd TALENTRIX\server
+cd frontend
 npm install
 npm run dev
 ```
 
-The Express API listens at `http://localhost:5000` by default. Check `http://localhost:5000/api/health` to verify it is running.
+- Frontend URL: `http://localhost:5173`
 
-## Supabase roles
+---
 
-The API starter validates bearer tokens with Supabase Auth. Its role middleware reads `app_metadata.role` and supports `admin`, `hr`, `candidate`, and `interviewer`. Assign trusted roles in Supabase from a secure administrative context; users must not be allowed to set their own `app_metadata`.
+## Roles & Modules
 
-## Project layout
+1. **Candidate (`/candidate/*`)**
+   - Browse published jobs, manage profile/resume, apply to openings, view career guidance, and adjust settings.
+2. **HR (`/hr/dashboard/*`)**
+   - Create/publish jobs with eligibility criteria and JD PDF/DOCX parsing, manage interviewers, schedule interviews, track interview progress across stages, view analytics, and review past interviews.
+   - Registering as HR requires `HR_ACCESS_CODE`.
+3. **Interviewer (`/interviewer-dashboard`, `/interviewer/*`)**
+   - Registering as Interviewer requires `INTERVIEWER_ACCESS_CODE` and a phone number, and automatically links any HR-created `InterviewerProfile` by email.
+   - **Dashboard (`/interviewer-dashboard`):** Assigned candidate counts, upcoming interviews, interactive interview calendar, and HR schedule notifications.
+   - **Candidate Profiles & Resumes (`/interviewer/candidates`):** Full candidate profile, skills, AI screening summary, resume preview/download, and interview feedback submission.
+   - **Interview Stages (`/interviewer/stages`):** Filter and update assigned interviews across `Application Review`, `HR Round`, `Technical Round`, and `Final Round`.
 
-- `client/`: React + Vite frontend
-- `server/`: Express API, organized by application module
-- `ai/`: in-process AI module placeholders for resume screening and feedback summaries
+---
 
-This is a starter scaffold only; feature workflows, database schema, and AI implementations are intentionally not included.
+## Verification & Checks
+
+```powershell
+# Frontend production build
+cd frontend
+npm run build
+
+# Frontend interview progress unit tests
+node --test src/features/interview-progress/interviewProgress.test.js
+```
