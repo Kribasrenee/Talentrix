@@ -1,0 +1,71 @@
+/* Uses the plum + gold variables from the candidate theme, so light and dark both work */
+.cs-page { max-width: 1100px; margin: 0 auto; color: var(--c-text, #2b2228); font-family: 'DM Sans', sans-serif; }
+.cs-page h1, .cs-page h2, .cs-page p, .cs-page dl, .cs-page dd { margin: 0; }
+.cs-page h1, .cs-page h2 { font-family: 'Outfit', sans-serif; }
+
+.cs-hero { padding: 40px 48px; margin-bottom: 20px; border: 1px solid rgba(138,106,36,.3); border-radius: 26px;
+  background: radial-gradient(circle at 92% 20%, rgba(217,184,114,.28), transparent 45%),
+    linear-gradient(rgba(138,106,36,.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(138,106,36,.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(120deg, #fff, #faf8f4 55%, #f5eee0); }
+.cs-page .cs-hero h1 { color: #2b2228; font-size: clamp(34px, 4.5vw, 58px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; }
+.cs-page .cs-hero h1 span { display: block; color: #9a7a34; }
+.cs-hero p { margin-top: 10px; color: #6f6469; overflow-wrap: anywhere; }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.cs-page .cs-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid rgba(138,106,36,.25); border-radius: 999px; background: #fff; color: #8a6a24; font-size: 13px; font-weight: 500; box-shadow: 0 10px 24px rgba(43,34,40,.08); }
+.cs-page .cs-chips button:hover { border-color: #8a6a24; }
+
+.cs-sections { display: flex; flex-direction: column; gap: 20px; }
+.cs-panel { padding: 28px 30px; scroll-margin-top: 100px; border: 1px solid var(--c-border, rgba(138,106,36,.18)); border-radius: 22px; background: var(--c-glass, #fff); }
+.cs-panel-head { padding-bottom: 18px; margin-bottom: 10px; border-bottom: 1px solid var(--c-border); }
+.cs-panel-head h2 { font-size: 21px; }
+.cs-panel-head p, .cs-row small, .cs-details dt { color: var(--c-muted, #6f6469); font-size: 13px; }
+
+.candidate-page[data-theme='dark'] .cs-hero { background: linear-gradient(120deg, #3a2f37, #2b2228 55%, #3a2f37); }
+.candidate-page[data-theme='dark'] .cs-hero h1 { color: #faf8f4; }
+.candidate-page[data-theme='dark'] .cs-page .cs-hero h1 span { color: #d9b872; }
+.candidate-page[data-theme='dark'] .cs-hero p { color: #d5cbd1; }
+.candidate-page[data-theme='dark'] .cs-chips button { background: #3a2f37; color: #d9b872; }
+
+.cs-details > div { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--c-border); }
+.cs-details dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.cs-actions, .cs-inline { display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-actions { margin-top: 24px; }
+.cs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border: 1px solid rgba(138,106,36,.45); border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; }
+.cs-btn:hover { background: rgba(217,184,114,.16); }
+.candidate-page .cs-btn.primary { background: linear-gradient(110deg, #857f72, #7a6844 45%, #5c4d36); color: #fff; border-color: #5c4d36; }
+.candidate-page .cs-btn.danger { border-color: #a6476b; color: #c25c83; }
+
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 12px; }
+.cs-grid label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; }
+.cs-grid input, .cs-grid select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid rgba(138,106,36,.35); border-radius: 12px; background: var(--c-bg, #faf8f4); color: var(--c-text, #2b2228); font: inherit; font-weight: 400; }
+
+.cs-themes { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 14px; }
+.cs-theme { width: 200px; padding: 10px; border: 2px solid var(--c-border); border-radius: 16px; background: transparent; }
+.cs-theme.active { border-color: #d9b872; }
+.cs-theme > span:last-child { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
+.cs-preview { display: block; height: 100px; padding: 16px 14px; border-radius: 10px; }
+.cs-preview.light { background: #faf8f4; border: 1px solid #e8dfcd; }
+.cs-preview.dark { background: #2b2228; }
+.cs-preview i { display: block; height: 10px; margin-bottom: 10px; border-radius: 5px; background: #d9b872; }
+.cs-preview i:nth-child(2) { width: 75%; opacity: .6; }
+.cs-preview i:nth-child(3) { width: 50%; opacity: .35; }
+
+.cs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--c-border); font-weight: 600; font-size: 14px; }
+.cs-row:last-child { border-bottom: 0; }
+.cs-row small { display: block; margin-top: 4px; font-weight: 400; }
+.cs-row input[role='switch'] { appearance: none; flex: 0 0 46px; width: 46px; height: 26px; margin: 0; border-radius: 20px; background: rgba(138,106,36,.3); position: relative; transition: background .2s; }
+.cs-row input[role='switch']::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.cs-row input[role='switch']:checked { background: #8a6a24; }
+.cs-row input[role='switch']:checked::after { transform: translateX(20px); }
+
+.cs-toast { position: fixed; right: 24px; bottom: 24px; z-index: 200; padding: 13px 18px; border-radius: 12px; background: #2b2228; color: #faf8f4; border: 1px solid #d9b872; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.cs-toast.show { opacity: 1; }
+
+@media (max-width: 760px) {
+  .cs-grid { grid-template-columns: minmax(0, 1fr); }
+  .cs-panel { padding: 20px; }
+  .cs-hero { padding: 26px 20px; }
+  .cs-details > div { grid-template-columns: 1fr; gap: 4px; }
+}

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useAnimationControls } from 'framer-motion';
 import {
-  ArrowRight, Check, CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail, User
+  ArrowRight, Check, CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail, Phone, User
 } from 'lucide-react';
 import { checkTransition, errorTransition, formItem } from '../animations';
 import AuthLayout from '../components/AuthLayout';
@@ -34,6 +34,7 @@ function Register() {
     email: '',
     role: 'Candidate',
     accessCode: '',
+    phone: '',
     password: '',
     confirmPassword: '',
     terms: false
@@ -68,7 +69,8 @@ function Register() {
     setFormData((current) => ({
       ...current,
       [name]: nextValue,
-      ...(name === 'role' && value === 'Candidate' ? { accessCode: '' } : {})
+      ...(name === 'role' && value === 'Candidate' ? { accessCode: '' } : {}),
+      ...(name === 'role' && value !== 'Interviewer' ? { phone: '' } : {})
     }));
 
     if (name === 'terms' && checked) {
@@ -131,7 +133,10 @@ function Register() {
             role: formData.role.toLowerCase(),
             access_code: formData.role === 'Candidate'
               ? null
-              : formData.accessCode
+              : formData.accessCode,
+            phone: formData.role === 'Interviewer'
+              ? formData.phone.trim()
+              : null
           })
         }
       );
@@ -292,6 +297,32 @@ function Register() {
                       value={formData.accessCode}
                       onChange={handleChange}
                       autoComplete="off"
+                      required
+                    />
+                  </div>
+                </motion.div>
+              )}
+              {formData.role === 'Interviewer' && (
+                <motion.div
+                  className="register-field register-access-field"
+                  key="interviewer-phone"
+                  variants={formItem}
+                  initial={{ opacity: 0, height: 0, y: -8 }}
+                  animate={{ opacity: 1, height: 'auto', y: 0 }}
+                  exit={{ opacity: 0, height: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <label htmlFor="phone">Phone Number</label>
+                  <div className="register-input">
+                    <Phone size={19} />
+                    <input
+                      id="phone"
+                      type="tel"
+                      name="phone"
+                      placeholder="Enter your phone number"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      autoComplete="tel"
                       required
                     />
                   </div>

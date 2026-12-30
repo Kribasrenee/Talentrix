@@ -1,0 +1,262 @@
+
+.candidate-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #171615;
+  color: #F6F2EA;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Sidebar */
+.candidate-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #25221e;
+  border-right: 1px solid rgba(217, 184, 117, 0.15);
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px;
+  min-height: 100vh;
+}
+
+.candidate-logo {
+  padding: 10px 12px 35px;
+}
+
+.candidate-logo h2 {
+  color: #D9B875;
+  font-family: "Outfit", sans-serif;
+  letter-spacing: 2px;
+  margin: 0;
+  font-size: 23px;
+}
+
+.candidate-logo span {
+  color: #A9A39A;
+  font-size: 12px;
+}
+
+/* Navigation */
+.candidate-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.candidate-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #A9A39A;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  transition: 0.25s ease;
+}
+
+.candidate-nav-item:hover,
+.candidate-nav-item.active {
+  background: rgba(217, 184, 117, 0.12);
+  color: #F1D69A;
+}
+
+.candidate-sidebar-footer {
+  margin-top: auto;
+  padding: 20px 12px 0;
+  border-top: 1px solid rgba(217, 184, 117, 0.12);
+}
+
+.candidate-sidebar-footer p {
+  color: #D9B875;
+  font-size: 12px;
+}
+
+.candidate-sidebar-footer span {
+  color: #A9A39A;
+  font-size: 11px;
+}
+
+/* Main */
+.candidate-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.candidate-topbar {
+  height: 85px;
+  padding: 0 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(217, 184, 117, 0.12);
+  background: #171615;
+}
+
+.candidate-topbar-title h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.candidate-topbar-title p {
+  margin: 5px 0 0;
+  color: #A9A39A;
+  font-size: 12px;
+}
+
+.candidate-content {
+  padding: 30px;
+}
+
+/* Profile */
+.candidate-profile-wrapper {
+  position: relative;
+}
+
+.candidate-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: none;
+  background: transparent;
+  color: #F6F2EA;
+  cursor: pointer;
+}
+
+.candidate-avatar {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #D9B875;
+  color: #171615;
+  font-weight: 700;
+}
+
+.candidate-profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.candidate-profile-info strong {
+  font-size: 13px;
+}
+
+.candidate-profile-info span {
+  color: #A9A39A;
+  font-size: 11px;
+}
+
+/* Dropdown */
+.candidate-profile-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 230px;
+  padding: 10px;
+  background: #25221e;
+  border: 1px solid rgba(217, 184, 117, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+}
+
+.candidate-dropdown-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(217, 184, 117, 0.15);
+  margin-bottom: 7px;
+}
+
+.candidate-dropdown-header strong {
+  font-size: 13px;
+}
+
+.candidate-dropdown-header span {
+  color: #A9A39A;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.candidate-profile-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: #F6F2EA;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+}
+
+.candidate-profile-dropdown button:hover {
+  background: rgba(217, 184, 117, 0.12);
+  color: #F1D69A;
+}
+
+.candidate-dropdown-divider {
+  height: 1px;
+  background: rgba(217, 184, 117, 0.15);
+  margin: 7px 0;
+}
+
+.candidate-profile-dropdown .candidate-logout {
+  color: #E58A8A;
+}
+
+/* Mobile */
+.candidate-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .candidate-sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    z-index: 200;
+    transition: left 0.3s ease;
+  }
+
+  .candidate-sidebar.open {
+    left: 0;
+  }
+
+  .candidate-mobile-menu {
+    display: block;
+    position: fixed;
+    top: 25px;
+    left: 15px;
+    z-index: 300;
+    background: #25221e;
+    color: #D9B875;
+    border: 1px solid rgba(217, 184, 117, 0.2);
+    border-radius: 7px;
+    padding: 7px;
+  }
+
+  .candidate-topbar {
+    padding: 0 15px 0 65px;
+  }
+
+  .candidate-content {
+    padding: 18px;
+  }
+
+  .candidate-profile-info {
+    display: none;
+  }
+}
